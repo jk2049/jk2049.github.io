@@ -1,0 +1,60 @@
+---
+layout: compress
+---
+{% include base_path %}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}">
+  <head>
+    <meta charset="utf-8">
+    {% include seo.html %}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/icons.css?v={{ site.time | date: "%s" }}">
+    <link rel="stylesheet" href="/assets/css/clean.css?v={{ site.time | date: "%s" }}">
+    {% include head/custom.html %}
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site-header">
+        <a class="site-name" href="/">{{ site.title }}</a>
+        <nav class="site-nav">
+          {% for link in site.data.navigation.main %}
+            {% assign link_path = link.url | append: "/" | replace: "//", "/" %}
+            <a href="{{ link.url | replace: ' ', '%20' }}"{% if page.url == link_path or page.url == link.url %} class="active"{% endif %}>{{ link.title }}</a>
+          {% endfor %}
+        </nav>
+      </header>
+
+      {% if page.permalink == "/" %}
+      <section class="intro">
+        <img class="avatar" src="/images/{{ site.author.avatar }}" alt="{{ site.title }}">
+        <div class="intro-text">
+          <h1>{{ site.title }}</h1>
+          <p class="role">Assistant Professor of Information Systems &middot; Tilburg University</p>
+          <ul class="contact">
+            {% if site.author.location %}<li><i class="fas fa-fw fa-location-dot" aria-hidden="true"></i>{{ site.author.location }}</li>{% endif %}
+            {% if site.author.email %}<li><a href="mailto:{{ site.author.email }}"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i>Email</a></li>{% endif %}
+            {% if site.author.googlescholar %}<li><a href="{{ site.author.googlescholar }}"><i class="icon-scholar" aria-hidden="true">{% include icon-google-scholar.svg %}</i>Google Scholar</a></li>{% endif %}
+            {% if site.author.github %}<li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-fw fa-github" aria-hidden="true"></i>Github</a></li>{% endif %}
+            {% if site.author.linkedin %}<li><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i>LinkedIn</a></li>{% endif %}
+            {% if site.author.twitter %}<li><a href="https://x.com/{{ site.author.twitter }}"><i class="fab fa-fw fa-x-twitter" aria-hidden="true"></i>X</a></li>{% endif %}
+          </ul>
+        </div>
+      </section>
+      {% else %}
+      <h1 class="page-title">{{ page.title }}</h1>
+      {% endif %}
+
+      <main class="content">
+        {{ content }}
+      </main>
+
+      <footer class="site-footer">
+        <span>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</span>
+      </footer>
+    </div>
+    {% include analytics.html %}
+  </body>
+</html>

@@ -1,33 +1,26 @@
 ---
 title: "Research"
 permalink: /research/
-author_profile: true
 ---
 
 {% include base_path %}
 
-<p align="justify"> I have two primary research objectives. First, I aim to generate work that holds significance both in academic and in practical business contexts. Second, I strive to produce research that is accessible and comprehensible to a broader audience, including those outside the field. <br /></p>
+I study how new digital technologies and platform design change market outcomes and the behavior of firms, creators, and consumers. See also my [talks](/talks/) and the [research agenda](#research-agenda) below.
 
-<p align="justify"> I am currently focusing my research on the domains of non-fungible tokens and dating. My papers have been invited for presentation at various premier venues and have received nominations for best paper (ICIS 2023) and best student paper (WISE 2022). My research pipeline includes further exploration of non-fungible tokens and dating, as well as expansion into the realms of artificial intelligence, online streaming, and real estate.<br /></p>
+{% assign papers = site.publications | sort: "order" %}
 
-<p align="justify"> I primarily acquire data for my research through methods such as web scraping and accessing APIs. Additionally, in some cases, I am also incorporating experimental research methods and collaborating with companies.<br /></p>
+<h2>Publications</h2>
+{% for post in papers %}{% if post.published == "yes" %}{% include my-archive-single.html %}{% endif %}{% endfor %}
 
-<hr>
+<h2>Working Papers</h2>
+{% for post in papers %}{% if post.published == "no" %}{% include my-archive-single.html %}{% endif %}{% endfor %}
 
-<b><u>Journal Publications</u></b>
+<h2 id="research-agenda">Research agenda</h2>
 
-{% for post in site.publications %}
-  {% if post.published == "yes" %}
-    {% include my-archive-single.html %}
-  {% endif %}
-{% endfor %}
+I work with large-scale platform, blockchain, and web data, often building these datasets myself around changes in platform rules, technologies, or market conditions that support causal identification. My work is organized around three streams.
 
-<hr>
+**Market boundaries and the value of digital ownership.** How do new forms of digital ownership reshape established markets? I study when digital and physical goods act as substitutes or complements, and how the value of digital ownership depends on the economic rights attached to it, such as licensing and resale royalties.
 
-<b><u>Work in Progress</u></b>
+**Platform design and scarce attention.** Platforms, creators, and firms compete for users' attention. I study how platform design choices, such as lowering creation costs or nudging users to keep conversations going, change who receives attention and with what consequences.
 
-{% for post in site.publications %}
-  {% if post.published == "no" %}
-    {% include my-archive-single.html %}
-  {% endif %}
-{% endfor %}
+**Information and revenue flows in digital markets.** I study how digital technologies change the flow of information and revenue across platform markets, such as how VPN use affects pricing in geographically segmented markets and what that means for digital creators.
