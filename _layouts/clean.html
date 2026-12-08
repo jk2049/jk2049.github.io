@@ -7,6 +7,8 @@ layout: compress
   <head>
     <meta charset="utf-8">
     {% include seo.html %}
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +20,7 @@ layout: compress
   <body>
     <div class="wrap">
       <header class="site-header">
-        <a class="site-name" href="/">{{ site.title }}</a>
+        <a class="site-name" href="/">{{ site.name }}</a>
         <nav class="site-nav">
           {% for link in site.data.navigation.main %}
             {% assign link_path = link.url | append: "/" | replace: "//", "/" %}
@@ -29,9 +31,9 @@ layout: compress
 
       {% if page.permalink == "/" %}
       <section class="intro">
-        <img class="avatar" src="/images/{{ site.author.avatar }}" alt="{{ site.title }}">
+        <img class="avatar" src="/images/{{ site.author.avatar }}" alt="{{ site.author.name }}">
         <div class="intro-text">
-          <h1>{{ site.title }}</h1>
+          <h1>{{ site.author.name }}</h1>
           <p class="role">Assistant Professor of Information Systems &middot; Tilburg University</p>
           <ul class="contact">
             {% if site.author.location %}<li><i class="fas fa-fw fa-location-dot" aria-hidden="true"></i>{{ site.author.location }}</li>{% endif %}
@@ -52,7 +54,7 @@ layout: compress
       </main>
 
       <footer class="site-footer">
-        <span>&copy; {{ site.time | date: '%Y' }} {{ site.title }}</span>
+        <span>&copy; {{ site.time | date: '%Y' }} {{ site.name }}</span>
       </footer>
     </div>
     {% include analytics.html %}

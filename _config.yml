@@ -11,7 +11,7 @@ locale                   : "en-US"
 title                    : "Giannis Kanellopoulos"
 title_separator          : "-"
 name                     : &name "Giannis Kanellopoulos"
-description              : &description "Giannis Kanellopoulos, Assistant Professor of Information Systems at Tilburg University. Research on attention allocation and platform design."
+description              : &description "Ioannis Filippos (Giannis) Kanellopoulos, Assistant Professor of Information Systems at Tilburg University. Research on how emerging technologies and platform design shape digital markets."
 url                      : https://www.gianniskanellop.com
 baseurl                  : ""
 repository               : "jk2049/jk2049.github.io"
